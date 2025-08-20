@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulb Switch</title>
+    <link rel="stylesheet" href="OnOffAdd&Remove.css">
+</head>
+<body>
+    
+<div class="container">
+    <img src="Off_Bulb-removebg-preview.png" alt="Off Bulb" id="offBulb">
+    <img src="On_Bulb-removebg-preview.png" alt="On Bulb" id="onBulb" class="hidden">
+</div>
+
+<div class="btns" style="margin-top: 20px;">
+    <button onclick="OffBtn()">Off</button>
+    <button onclick="OnBtn()">On</button>
+</div>
+
+<script>
+function OffBtn() {
+// offBulb already has no "hidden" → it's already visible.
+
+// onBulb already has "hidden" → it's already hidden.
+
+// Now you click Off button again:
+
+// .remove("hidden") on offBulb → nothing changes (it was already visible).
+
+// .add("hidden") on onBulb → nothing changes (it was already hidden).
+
+// Result: State stays the same.
+
+// ✅ So the reason we remove "hidden" from OFF bulb is:
+
+// If it was hidden (when the ON button was pressed), this will make it visible again.
+
+// If it was already visible, nothing bad happens.
+
+    document.getElementById("offBulb").classList.remove("hidden");
+    document.getElementById("onBulb").classList.add("hidden");
+}
+function OnBtn() {
+    document.getElementById("offBulb").classList.add("hidden");
+    document.getElementById("onBulb").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
